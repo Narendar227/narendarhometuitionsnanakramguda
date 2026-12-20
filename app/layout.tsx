@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       'Expert, certified home tutors for all classes, subjects and boards in Nanakramguda, Hyderabad areas. Personalized learning with experienced tutors. Learn Today, Lead Tomorrow.',
     images: [
       {
-        url: '/images/narendar-logo.png',
+        url: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Nanakramguda-GmPgsHxZW1NEYtMWtD4snElweiRTme.png',
         width: 1200,
         height: 1200,
         alt: 'Narendar Home Tuitions logo',
@@ -65,7 +65,11 @@ export const metadata: Metadata = {
     title: 'Narendar Home Tuitions Nanakramguda | Home Tutors in Nanakramguda Hyderabad',
     description:
       'Expert home tutors for all classes, subjects and boards in Nanakramguda, Hyderabad areas.',
-    images: ['/images/narendar-logo.png'],
+    images: ['https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Nanakramguda-GmPgsHxZW1NEYtMWtD4snElweiRTme.png'],
+  },
+  icons: {
+    icon: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Nanakramguda-GmPgsHxZW1NEYtMWtD4snElweiRTme.png',
+    apple: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Nanakramguda-GmPgsHxZW1NEYtMWtD4snElweiRTme.png',
   },
   robots: {
     index: true,
@@ -86,9 +90,8 @@ const jsonLd = {
   '@type': 'LocalBusiness',
   '@id': `${siteUrl}#business`,
   name: 'Narendar Home Tuitions',
-  image: `${siteUrl}/images/narendar-logo.png`,
+  image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Narendar%20Home%20Tuitions%20Nanakramguda-GmPgsHxZW1NEYtMWtD4snElweiRTme.png',
   url: siteUrl,
-  telephone: '+91-6304079622',
   slogan: 'Learn Today, Lead Tomorrow',
   description:
     'Home tuition enquiries for families in Nanakramguda, Hyderabad, including nearby west Hyderabad localities.',

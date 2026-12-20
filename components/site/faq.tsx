@@ -7,14 +7,14 @@ import { ScrollReveal } from './scroll-reveal'
 import { SectionHeading } from './section-heading'
 
 const FAQS = [
-  { q: 'How can I find a home tutor in Nanakramguda?', a: 'Share the student’s class, board, subjects and preferred locality through our parent enquiry form or by phone. We will review the requirement and discuss suitable tutor options for your home.' },
+  { q: 'How can I find a home tutor in Nanakramguda?', a: 'Share the student’s class, board, subjects and preferred locality through our parent enquiry form or WhatsApp. We will review the requirement and discuss suitable tutor options for your home.' },
   { q: 'Which classes and subjects are covered?', a: 'We accept enquiries for school classes and commonly requested subjects including mathematics, science, English, social studies and languages. Availability depends on the specific requirement.' },
   { q: 'Do you support CBSE, ICSE and Telangana State Board?', a: 'Yes, we can discuss home tuition requirements for CBSE, ICSE and State Board students and match the request with relevant subject and curriculum experience.' },
   { q: 'Do you provide home tuition near Financial District?', a: 'Financial District is one of the Nanakramguda-area localities covered in our service-zone enquiries. Contact us to confirm a suitable tutor for your schedule.' },
   { q: 'Can I enquire about tutors near Gachibowli or Khajaguda?', a: 'Yes. Tell us the exact locality, class and subject when you enquire so we can check the most relevant tutor options around Gachibowli or Khajaguda.' },
   { q: 'How does the tutor-matching process work?', a: 'We first understand the student’s learning goals, subjects, board, schedule and locality. We then use that information to discuss an appropriate tutor profile before classes begin.' },
   { q: 'Is tuition available in nearby Nanakramguda localities?', a: 'We receive enquiries from Kondapur, Manikonda, Puppalaguda, Raidurg, Kokapet, Narsingi and other nearby areas. Please contact us to confirm current coverage.' },
-  { q: 'How do I contact Narendar Home Tuitions Nanakramguda?', a: 'Call or WhatsApp the number shown on this website, or use the parent enquiry form. Include a preferred callback time and the student’s tuition requirement so we can respond clearly.' },
+  { q: 'How do I contact Narendar Home Tuitions Nanakramguda?', a: 'WhatsApp us or use the parent enquiry form. Include a preferred response time and the student’s tuition requirement so we can respond clearly.' },
 ]
 
 function FaqItem({ q, a }: { q: string; a: string }) {

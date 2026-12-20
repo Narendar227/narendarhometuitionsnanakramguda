@@ -1,12 +1,8 @@
-export const PHONE = '7997930423'
-export const PHONE_DISPLAY = '+91 79979 30423'
-export const PHONE_TEL = 'tel:+917997930423'
 export const WHATSAPP =
-  'https://wa.me/917997930423?text=Hi%20Gopi%20Home%20Tuitions%2C%20I%20would%20like%20to%20book%20a%20free%20demo%20class.'
-export const WHATSAPP_NUMBER = '917997930423'
-export const WHATSAPP_COMMUNITY = 'https://chat.whatsapp.com/F1W7cIusjQpC10HnAtzdm0'
-export const BUSINESS_NAME = 'Gopi Home Tuitions'
-export const LOCATION = 'Manikonda'
+  'https://wa.me/916304079622?text=Hi%20Narendar%20Home%20Tuitions%20Nanakramguda%2C%20I%20would%20like%20to%20book%20a%20free%20demo%20class.'
+export const WHATSAPP_NUMBER = '916304079622'
+export const BUSINESS_NAME = 'Narendar Home Tuitions Nanakramguda'
+export const LOCATION = 'Nanakramguda'
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },

@@ -1,9 +1,10 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
-import Link from 'next/link'
-import { CheckCircle2, Send } from 'lucide-react'
+import type { FormEvent } from 'react'
+import { Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+
+const WHATSAPP_NUMBER = '6304079622'
 
 const fieldClass =
   'w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand/20'
@@ -33,20 +34,16 @@ function Field({
 }
 
 export function JoinParentForm() {
-  const [submitted, setSubmitted] = useState(false)
-
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const form = e.currentTarget
-    const data = new FormData(form)
-    const get = (name: string) => (data.get(name) as string)?.trim() || '—'
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    const get = (name: string) => String(data.get(name) || '').trim() || '—'
 
     const message = [
       '*New Parent Enquiry — Narendar Home Tuitions Nanakramguda*',
       '',
       `Parent Name: ${get('parentName')}`,
       `Mobile: ${get('mobile')}`,
-      `Email: ${get('email')}`,
       `Student Name: ${get('studentName')}`,
       `Class: ${get('class')}`,
       `Board: ${get('board')}`,
@@ -55,49 +52,20 @@ export function JoinParentForm() {
       `Locality: ${get('locality')}`,
       `Home Address: ${get('address')}`,
       `Preferred Time: ${get('time')}`,
-      `Budget: ${get('budget')}`,
       `Additional Requirements: ${get('notes')}`,
     ].join('\n')
 
-    window.open(`https://wa.me/916302267422?text=${encodeURIComponent(message)}`, '_blank')
-    setSubmitted(true)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  if (submitted) {
-    return (
-      <div className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-3xl border border-border bg-card p-10 text-center shadow-sm">
-        <span className="inline-flex size-16 items-center justify-center rounded-full bg-brand/10 text-brand">
-          <CheckCircle2 className="size-9" />
-        </span>
-        <h2 className="font-serif text-2xl font-semibold text-brand">Thank you!</h2>
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Our team will contact you shortly to match you with a suitable tutor.
-        </p>
-        <Button
-          render={<Link href="/" />}
-          className="mt-2 h-11 rounded-full bg-brand px-6 text-sm font-semibold text-brand-foreground hover:bg-brand/90"
-        >
-          Back to Home
-        </Button>
-      </div>
-    )
+    window.location.assign(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`)
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8"
-    >
+    <form onSubmit={handleSubmit} className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Parent Name" htmlFor="parentName">
           <input id="parentName" name="parentName" required placeholder="Full name" className={fieldClass} />
         </Field>
         <Field label="Mobile Number" htmlFor="mobile">
           <input id="mobile" name="mobile" type="tel" required placeholder="10-digit mobile number" className={fieldClass} />
-        </Field>
-        <Field label="Email" htmlFor="email" optional>
-          <input id="email" name="email" type="email" placeholder="you@example.com" className={fieldClass} />
         </Field>
         <Field label="Student Name" htmlFor="studentName">
           <input id="studentName" name="studentName" required placeholder="Student's name" className={fieldClass} />
@@ -107,9 +75,7 @@ export function JoinParentForm() {
         </Field>
         <Field label="Board" htmlFor="board">
           <select id="board" name="board" required defaultValue="" className={fieldClass}>
-            <option value="" disabled>
-              Select board
-            </option>
+            <option value="" disabled>Select board</option>
             <option value="CBSE">CBSE</option>
             <option value="ICSE">ICSE</option>
             <option value="State Board">State Board</option>
@@ -121,9 +87,7 @@ export function JoinParentForm() {
         </Field>
         <Field label="Preferred Tutor" htmlFor="preferredTutor">
           <select id="preferredTutor" name="preferredTutor" required defaultValue="" className={fieldClass}>
-            <option value="" disabled>
-              Select preference
-            </option>
+            <option value="" disabled>Select preference</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
             <option value="Any">Any</option>
@@ -138,20 +102,14 @@ export function JoinParentForm() {
         <Field label="Preferred Tuition Time" htmlFor="time">
           <input id="time" name="time" required placeholder="e.g. Weekdays 5–7 PM" className={fieldClass} />
         </Field>
-        <Field label="Budget" htmlFor="budget">
-          <input id="budget" name="budget" placeholder="e.g. ₹3000 – ₹5000 / month" className={fieldClass} />
-        </Field>
         <Field label="Additional Requirements" htmlFor="notes" full>
           <textarea id="notes" name="notes" rows={3} placeholder="Anything else we should know?" className={`${fieldClass} resize-none`} />
         </Field>
       </div>
 
-      <Button
-        type="submit"
-        className="mt-6 h-13 w-full gap-2 rounded-full bg-brand text-base font-semibold text-brand-foreground hover:bg-brand/90 sm:w-auto sm:px-10"
-      >
+      <Button type="submit" nativeButton className="mt-6 h-13 w-full gap-2 rounded-full bg-brand text-base font-semibold text-brand-foreground hover:bg-brand/90 sm:w-auto sm:px-10">
         <Send className="size-4" />
-        Submit
+        Submit via WhatsApp
       </Button>
     </form>
   )
